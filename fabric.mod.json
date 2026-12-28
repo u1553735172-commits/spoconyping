@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "kping",
+  "version": "1.0.0",
+  "name": "KPing",
+  "environment": "client",
+  "entrypoints": { "client": ["pl.kping.KPing"] },
+  "depends": { "minecraft": "1.21.4", "fabricloader": ">=0.16.0", "fabric-api": "*" }
+}
