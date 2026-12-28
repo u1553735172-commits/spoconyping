@@ -19,7 +19,7 @@ public class MenuScreen extends Screen {
     private KeyBinding waiting;
     private int left, top;
 
-    public MenuScreen() { super(Text.literal("KPing")); }
+    public MenuScreen() { super(Text.literal("spoconyping")); }
 
     @Override
     protected void init() {
@@ -77,7 +77,7 @@ public class MenuScreen extends Screen {
         super.render(g, mouseX, mouseY, delta);
         layout();
         int accent = 0xFF000000 | KPing.config.color;
-        g.drawTextWithShadow(textRenderer, "KPing", left + 10, top + 10, accent);
+        g.drawTextWithShadow(textRenderer, "spoconyping", left + 10, top + 10, accent);
         for (Btn b : buttons) {
             boolean hover = mouseX >= b.x && mouseX < b.x + b.w && mouseY >= b.y && mouseY < b.y + b.h;
             int fill = b.fill != 0 ? 0xFF000000 | b.fill : b.active ? accent : hover ? 0xFF34343F : 0xFF22222B;

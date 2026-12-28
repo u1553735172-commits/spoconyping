@@ -10,7 +10,7 @@ public class Config {
     public boolean beacon = true;
     public String code = "";
 
-    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("kping.json");
+    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("spoconyping.json");
 
     static Config load() {
         try {

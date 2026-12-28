@@ -47,10 +47,13 @@ public class PingRenderer {
             ms.multiply(ctx.camera().getRotation());
             float s = 0.025f * (float) Math.max(1, Math.min(dist, 12) / 6);
             ms.scale(s, -s, s);
-            String text = p.name() + " [" + (int) dist + "m]";
             TextRenderer tr = mc.textRenderer;
-            tr.draw(text, -tr.getWidth(text) / 2f, 0, 0xFF000000 | rgb, false, ms.peek().getPositionMatrix(),
-                    consumers, TextRenderer.TextLayerType.SEE_THROUGH, 0x90000000, 0xF000F0);
+            String far = dist >= 1000 ? String.format(java.util.Locale.ROOT, "%.1f km", dist / 1000) : (int) dist + " m";
+            String[] lines = {p.name().toUpperCase(java.util.Locale.ROOT), far};
+            for (int i = 0; i < lines.length; i++) {
+                tr.draw(lines[i], -tr.getWidth(lines[i]) / 2f, i * 10 - 10, i == 0 ? 0xFF000000 | rgb : 0xFFFFFFFF, false,
+                        ms.peek().getPositionMatrix(), consumers, TextRenderer.TextLayerType.SEE_THROUGH, 0x90000000, 0xF000F0);
+            }
             ms.pop();
         }
         if (consumers instanceof VertexConsumerProvider.Immediate im) im.draw();
